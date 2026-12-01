@@ -6,3 +6,5 @@ mkulima.db
 tests/.tmp/
 test-results/
 playwright-report/
+.vercel
+.env*

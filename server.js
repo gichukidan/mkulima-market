@@ -259,11 +259,17 @@ function get(sql, params = []) {
 }
 
 // Knowledge base (RAG source for Ask Mkulima AI)
-const kb = require('./lib/kb')({ run, get, all });
+const kb = require('./lib/kb')({ run, get, all, usingPostgres: USING_POSTGRES });
 // Photos, views and thumbs, follows, ratings, notifications, blue badge, adverts, quote requests, insights, map data, admin tools.
-const features = require('./lib/features')(app, { run, get, all, requireAuth, requireAdmin, publicLimiter, clearPublicCache, roundCoord, validLatLng });
+const features = require('./lib/features')(app, { run, get, all, requireAuth, requireAdmin, publicLimiter, clearPublicCache, roundCoord, validLatLng, usingPostgres: USING_POSTGRES });
 
 async function initDatabase() {
+  if (USING_POSTGRES) {
+    await kb.init();
+    await features.init();
+    return;
+  }
+
   await run(`
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
