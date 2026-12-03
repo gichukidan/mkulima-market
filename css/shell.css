@@ -37,6 +37,10 @@ html[data-theme=dark] .sl .ai-link[aria-current]{box-shadow:0 0 0 3px var(--g600
 .ib:hover{border-color:var(--g400);background:var(--g50)}
 html[data-theme=dark] .ib:hover{background:var(--g900)}
 .ib svg{width:18px;height:18px}
+.tools .inst{background:var(--g600);border-color:var(--g600);color:#fff;padding:0 14px}
+.tools .inst:hover{background:var(--g700);border-color:var(--g700);color:#fff}
+html[data-theme=dark] .tools .inst{background:var(--g500);border-color:var(--g500);color:#052014}
+html[data-theme=dark] .tools .inst:hover{background:var(--g400);border-color:var(--g400);color:#052014}
 #sth .sun{display:none}html[data-theme=dark] #sth .sun{display:block}html[data-theme=dark] #sth .moon{display:none}
 .tools .login{color:var(--ink);text-decoration:none;font-weight:700;padding:9px 16px;border-radius:999px;border:1px solid var(--g300)}
 .tools .login:hover{background:var(--g50)}

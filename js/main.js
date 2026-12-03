@@ -57,22 +57,25 @@
   var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
 
+  if (btn && standalone) btn.hidden = true;
+
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferred = e;
-    if (btn && !standalone) btn.hidden = false;
   });
-  // iOS Safari has no install prompt: show the button and explain the Share menu instead.
-  if (btn && isIos && !standalone) btn.hidden = false;
 
   if (btn) btn.addEventListener("click", function () {
     if (deferred) {
       deferred.prompt();
-      deferred.userChoice.finally(function () { deferred = null; btn.hidden = true; });
+      deferred.userChoice.finally(function () { deferred = null; });
     } else if (isIos) {
       show(document.documentElement.lang === "sw"
         ? "Gusa kitufe cha Share, kisha \"Add to Home Screen\"."
         : "Tap the Share button, then \"Add to Home Screen\".");
+    } else {
+      show(document.documentElement.lang === "sw"
+        ? "Fungua menyu ya kivinjari kisha chagua \"Install app\" au \"Add to Home Screen\"."
+        : "Open your browser menu, then choose \"Install app\" or \"Add to Home Screen\".");
     }
   });
   window.addEventListener("appinstalled", function () {

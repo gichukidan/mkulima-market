@@ -36,7 +36,7 @@ const ADMIN_ENABLED = !!(ADMIN_EMAIL && ADMIN_PASSWORD.length >= 12);
 if (!ADMIN_ENABLED) console.warn('Admin login disabled: set ADMIN_EMAIL and ADMIN_PASSWORD (12+ characters) in .env.');
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
 if (IS_PROD) app.set('trust proxy', 1);
 

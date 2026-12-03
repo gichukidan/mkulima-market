@@ -1,7 +1,7 @@
 /* Navbar, router, language, theme, sign-in state and notifications. Views live in shadow roots (window.__r, built by main.js). */
 (function () {
   var $ = function (i) { return document.getElementById(i); };
-  var SW = { home: "Mwanzo", produce: "Sokoni", map: "Ramani", pricing: "Bei", faq: "Maswali", ai: "Uliza Mkulima", login: "Ingia", dashboard: "Dashibodi" };
+  var SW = { home: "Mwanzo", produce: "Sokoni", map: "Ramani", pricing: "Bei", faq: "Maswali", ai: "Uliza Mkulima", login: "Ingia", dashboard: "Dashibodi", download: "Pakua programu" };
   var EN = {};
   var lang = "en";
   // route key -> [view, element id to scroll to ("top" = page top)]
@@ -18,7 +18,7 @@
   function needsLogin(k, parts) { return k === "dashboard" || k === "seller-form" || k === "transporter-form" || (k === "profile" && !parts[1]); }
 
   function label(a) { return a.querySelector("[data-lbl]") || a; }
-  document.querySelectorAll("#sn a[data-k]:not(.me)").forEach(function (a) { EN[a.dataset.k] = label(a).textContent; });
+  document.querySelectorAll("#sn [data-k]:not(.me)").forEach(function (a) { EN[a.dataset.k] = label(a).textContent; });
 
   function setActive(k) {
     document.querySelectorAll("#sn a[data-k]").forEach(function (a) {
